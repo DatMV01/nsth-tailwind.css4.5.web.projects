@@ -5,23 +5,23 @@ import { Moon, Sun } from "lucide-react";
 import { useTheme } from "./useTheme";
 
 export default function ThemeToggle({ className = "" }) {
-  const { theme, changeTheme, themes} = useTheme();
+  const { theme, changeTheme, themes, isDark } = useTheme();
  
   return (
     <button
-      onClick={() => changeTheme(theme === "light" ? "dark" : "light")}
+      onClick={() => changeTheme(isDark ? "light" : "dark")}
       className={clsx(
         "p-2 rounded-md ",
         "text-foreground bg-background",
-        theme === "light" && "hover:bg-gray-700 hover:text-white",
-        theme === "dark" && "hover:bg-white hover:text-gray-700",
+        !isDark && "hover:bg-gray-700 hover:text-white",
+        isDark && "hover:bg-white hover:text-gray-700",
         className
       )}
     >
-      {theme === "light" ? (
-        <Moon className="w-full h-full" />
-      ) : (
+      {isDark? (
         <Sun className="w-full h-full" />
+      ) : (
+        <Moon className="w-full h-full" />
       )}
     </button>
   );
