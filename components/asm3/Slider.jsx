@@ -51,7 +51,7 @@ const Slider = () => {
 
   return (
     //   Container
-    <div className="relative flex min-h-screen items-center justify-center border">
+    <div className="relative flex min-h-screen items-center justify-center">
       <div className="flex flex-col items-center gap-x-20 lg:flex-row lg:items-start">
         <div className="relative h-[300px] w-[300px] sm:h-[400px] sm:w-[400px]">
           {images.map((image, i) => (
